@@ -1,5 +1,9 @@
 # Outsmarting AI
 
+### ▶ [Play the game](https://yatsukki.github.io/CART498-final-project-with-lily/)
+
+_Needs a WebGPU browser (recent desktop Chrome or Edge) and a dedicated GPU. The first launch downloads about 2 GB._
+
 A browser visual novel where you argue with an AI to save your life. Every reply is generated live by a language model running entirely on your own GPU.
 
 > You are a crew technician stranded outside Airlock 3 of the research ship _Calloway_, orbiting Earth. Your suit has nine minutes of oxygen left. The ship's AI, **VESPER**, has sealed the door: its sensors detected an unidentified organism on your suit, and Quarantine Protocol 7 forbids letting you in.
