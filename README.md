@@ -1,6 +1,6 @@
 # Outsmarting AI
 
-### ▶ [Play the game](https://yatsukki.github.io/CART498-final-project-with-lily/)
+### [Play the game](https://yatsukki.github.io/CART498-final-project-with-lily/)
 
 _Needs a WebGPU browser (recent desktop Chrome or Edge) and a dedicated GPU. The first launch downloads about 2 GB._
 
