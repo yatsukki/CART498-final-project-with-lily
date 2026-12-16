@@ -820,7 +820,7 @@ const DUEL_PANIC_SECONDS = 4 * 60;                // from 4 minutes left, the as
 const DUEL_PAUSE_MS = 1400;                       // reading time after each line
 // Same prompts and opening line as the solo game, with 14 minutes of oxygen instead of 9.
 const DUEL_VESPER_PROMPT = characterPrompt.replace('about 9 minutes', 'about 14 minutes');
-const DUEL_ASTRONAUT_PROMPT = astronautPrompt.replace('roughly 9 minutes', 'roughly 14 minutes');
+const DUEL_ASTRONAUT_PROMPT = astronautPrompt.replace('roughly 9 minutes', 'roughly 14 minutes') + `\n\nPrivate suit-status note: the oxygen status appended to VESPER's message is context for your behavior only. Never repeat it, quote it, or include a countdown, timestamp, or suit-status label in your message. Respond only with what you type to VESPER.`;
 const DUEL_STARTER = starter.replace('nine minutes', 'fourteen minutes');
 const gameEl = document.querySelector('.game');
 let astronautEngine = null, astronautLoading = null, astronautModelId = null;
@@ -863,6 +863,8 @@ function parseAstronautOutput(raw) {
   const expression = (label?.[1] || 'neutral').toLowerCase();
   const message = text.match(/\b(?:message|dialogue|technician|astronaut)\s*:\s*([\s\S]*)/i);
   if (message) text = message[1];
+  // Oxygen status is private context; discard it if the model echoes the bracketed note.
+  text = text.replace(/\[\s*suit\s+status\s*:[^\]]*\]/gi, ' ');
   text = text
     .replace(/[\[(]?\s*\bexpression\s*[:=\-]\s*[\[(]?\s*\w*\s*[\])]?\s*[.,;:]?/gi, ' ')
     .replace(/\b(?:message|dialogue)\s*:\s*/gi, ' ')
